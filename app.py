@@ -28,7 +28,7 @@ if st.session_state.user is None:
     st.stop()
 
 # ---- 2. sidebar -------------------------------------------------------------
-pages = [st.Page(path, title=title, icon=f":material/{icon}:", default=(path == "screens/home.py"))
+pages = [st.Page(path, title=title, icon=f":material/{icon}:", default=(title == "Home"))
          for path, title, icon in ui.SCREENS]
 current = st.navigation(pages, position="hidden")      # we draw our own menu below
 

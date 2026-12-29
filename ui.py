@@ -13,18 +13,33 @@ import streamlit as st
 import bio
 import charts
 
-FONT_DIR = Path(__file__).parent / "assets" / "fonts"
+APP_DIR = Path(__file__).parent
+
+
+def find(*parts):
+    """Find a file in its folder (e.g. assets/fonts/x). If the folders were flattened
+    (all files in one folder, as can happen on GitHub), look in the main folder instead."""
+    nested = APP_DIR.joinpath(*parts)
+    return nested if nested.exists() else APP_DIR / parts[-1]
+
+
+def screen(name):
+    """Path of a screen file: screens/home.py, or home.py if there is no screens folder."""
+    return f"screens/{name}" if (APP_DIR / "screens" / name).exists() else name
+
+
+FONT_DIR = find("assets", "fonts", "mulish-latin-400-normal.woff2").parent
 
 # All screens in order: (file, title shown in the sidebar, Material icon)
 SCREENS = [
-    ("screens/home.py", "Home", "home"),
-    ("screens/sequences.py", "1 · Sequences", "list_alt"),
-    ("screens/composition.py", "2 · Composition", "bar_chart"),
-    ("screens/transform.py", "3 · Transform", "swap_horiz"),
-    ("screens/codons.py", "4 · Codons", "play_circle"),
-    ("screens/motif.py", "5 · Motif search", "search"),
-    ("screens/compare.py", "6 · Compare", "compare_arrows"),
-    ("screens/report.py", "7 · Report", "description"),
+    (screen("home.py"), "Home", "home"),
+    (screen("sequences.py"), "1 · Sequences", "list_alt"),
+    (screen("composition.py"), "2 · Composition", "bar_chart"),
+    (screen("transform.py"), "3 · Transform", "swap_horiz"),
+    (screen("codons.py"), "4 · Codons", "play_circle"),
+    (screen("motif.py"), "5 · Motif search", "search"),
+    (screen("compare.py"), "6 · Compare", "compare_arrows"),
+    (screen("report.py"), "7 · Report", "description"),
 ]
 
 # The 13 project requirements shown in the right-hand checklist
@@ -296,8 +311,8 @@ def copy_box(sequence):
 
 def nav_buttons(current):
     """Back / Next buttons at the bottom of a screen."""
-    paths = [s[0] for s in SCREENS]
-    i = paths.index(current)
+    names = [Path(s[0]).name for s in SCREENS]          # compare file names only (works with or without folders)
+    i = names.index(Path(current).name)
     with st.container(key="navbtns"):
         back, _, nxt = st.columns([1.6, 0.6, 1.6])
         if i > 0:
@@ -328,7 +343,7 @@ def need_file():
     """Stop the screen with a friendly message if no FASTA file is loaded yet."""
     if not st.session_state.get("records"):
         st.info("No FASTA file loaded yet. Go to Home to upload one or use the sample file.")
-        st.page_link("screens/home.py", label="Go to Home", icon=":material/home:")
+        st.page_link(SCREENS[0][0], label="Go to Home", icon=":material/home:")
         return False
     return True
 

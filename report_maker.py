@@ -19,6 +19,8 @@ from matplotlib import font_manager        # noqa: E402
 import bio                                 # noqa: E402
 
 FONT_DIR = Path(__file__).parent / "assets" / "fonts"
+if not FONT_DIR.exists():                  # files flattened into one folder (e.g. GitHub upload)
+    FONT_DIR = Path(__file__).parent
 for ttf in FONT_DIR.glob("*.ttf"):
     font_manager.fontManager.addfont(str(ttf))
 plt.rcParams["font.family"] = "Mulish"

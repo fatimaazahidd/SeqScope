@@ -1,6 +1,4 @@
 """Home - upload a FASTA file and see a quick overview of it."""
-from pathlib import Path
-
 import streamlit as st
 
 import charts
@@ -14,7 +12,7 @@ with st.container(key="card_upload"):
     if file is not None and file.name != st.session_state.get("filename"):
         ui.load_file(file.name, file.getvalue().decode("utf-8", errors="replace"))
     if st.button("Use the sample file", icon=":material/science:"):
-        sample = Path(__file__).parent.parent / "data" / "sample_sequences.fasta"
+        sample = ui.find("data", "sample_sequences.fasta")
         ui.load_file(sample.name, sample.read_text())
 
 if st.session_state.get("records"):
