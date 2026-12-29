@@ -1,0 +1,7 @@
+[theme]
+base = "light"
+primaryColor = "#3D3F8F"
+font = "sans serif"
+
+[client]
+showSidebarNavigation = false
