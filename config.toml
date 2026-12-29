@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#3D3F8F"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showSidebarNavigation = false
