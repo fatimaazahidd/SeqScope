@@ -47,6 +47,12 @@ with st.sidebar:
         st.session_state.clear()
         st.rerun()
 
+    # when we move to a new screen, scroll the page back to the top
+    if st.session_state.get("last_page") != current.title:
+        st.session_state.last_page = current.title
+        st.html(f"<script>/* {current.title} */ document.querySelector('[data-testid=stMain]').scrollTo(0, 0);</script>",
+                unsafe_allow_javascript=True)
+
 # ---- 3. screen + checklist ---------------------------------------------------
 main, right = st.columns([3.3, 1], gap="large")
 with main:
